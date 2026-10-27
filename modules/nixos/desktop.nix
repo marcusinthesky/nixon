@@ -5,6 +5,8 @@ let
   storytellerApps = import ../../nix/packages/storytold-appimages.nix { inherit pkgs; };
 in
 {
+  programs.codexDesktopLinux.enable = true;
+
   environment.systemPackages = with pkgs; [
     kdePackages.kdenlive
     audacity

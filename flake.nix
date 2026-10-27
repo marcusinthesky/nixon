@@ -7,6 +7,12 @@
     # the workstation's stable package set.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    # Community Linux package for the official ChatGPT/Codex desktop app.
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,7 +62,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, vulnix, stylix, cosmic-manager, disko, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, codex-desktop-linux, home-manager, vulnix, stylix, cosmic-manager, disko, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -85,6 +91,10 @@
         ./modules/nixos/docker.nix
         ./modules/nixos/shell.nix
         ./modules/nixos/stylix.nix
+
+        # Upstream module installs the desktop app and its NixOS runtime
+        # integration (sandbox adapter, Wayland, and driver paths).
+        codex-desktop-linux.nixosModules.default
 
         # ── Theming (Stylix) ────────────────────────────────────────
         stylix.nixosModules.stylix
