@@ -1,12 +1,14 @@
 # COSMIC Desktop Environment — COSMIC greeter, Wayland, printing, audio
 { pkgs, ... }:
 
+let
+  storytellerApps = import ../../nix/packages/storytold-appimages.nix { inherit pkgs; };
+in
 {
   environment.systemPackages = with pkgs; [
     kdePackages.kdenlive
     audacity
-    onlyoffice-desktopeditors
-  ];
+  ] ++ storytellerApps;
 
   programs.obs-studio.enable = true;
 

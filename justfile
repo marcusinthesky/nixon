@@ -84,9 +84,10 @@ check:
 
 # ── Flake Management ──────────────────────────────────────────────────
 
-# Update the primary stable channel only. Use `just update-all` deliberately.
+# Update the stable and unstable nixpkgs inputs. Use `just update-all`
+# deliberately to update every input, including project-local tool integrations.
 update:
-    nix flake lock --update-input nixpkgs
+    nix flake lock --update-input nixpkgs --update-input nixpkgs-unstable
 
 # Update a single input
 update-input input:
