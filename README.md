@@ -85,16 +85,26 @@ just switch
 ```bash
 # direnv runs `prek install` automatically when entering the repository
 just switch       # Rebuild and activate
-just update       # Update flake inputs (nixpkgs, home-manager)
+just update       # Update stable nixpkgs and unstable Codex/Bun packages
 just build        # Build without activating (dry run)
 just test         # Activate without adding to bootloader
 just lint          # Run Nix, Markdown, spelling, TOML, and Justfile hooks
 just check        # Validate the flake and prek quality check
 just fmt          # Format all Nix files
-just gc           # Garbage collect old generations
+just gc           # Collect garbage, preserving the configured rollback window
 ```
 
+Codex and Bun use the locked `nixpkgs-unstable` input. Run `just update` then
+`just switch` to install the versions from its latest revision. To refresh
+only that input, use `just update-input nixpkgs-unstable` before switching.
+
 ### Hosts
+
+System garbage collection runs daily. It keeps the current generation and at
+most one previous generation for rollback, expiring the fallback 14 days after
+the most recent system profile switch. Expiry is enforced at the next cleanup;
+the current and booted systems remain protected by Nix GC roots. `just gc`
+runs the same service manually after this configuration has been activated.
 
 Every system recipe acts on `host`, which defaults to the current machine's
 hostname. Pass it explicitly to work on the other machine:
@@ -113,6 +123,41 @@ build to the 9600X and only copies the result back, which turns a laptop
 |---|---|---|
 | `nixos` | Dell XPS 13 7390 | Intel Ice Lake, zen kernel, thermald |
 | `workstation` | Ryzen 5 9600X + RTX 5060 Ti | NVIDIA open driver, never suspends |
+
+## Video calls and creative apps
+
+OBS includes background removal and a virtual camera named **OBS Virtual Camera**
+at `/dev/video10`, avoiding the Osmo Action 4's `/dev/video0` and `/dev/video1`.
+After switching, reboot to load the loopback module for the new kernel and apply
+the video group membership.
+
+For calls:
+
+1. Select **Profile → Calls** in OBS for the initial 720p30 configuration. The
+   profile is created once and remains editable; existing profiles are retained.
+2. Add the Osmo as a Video Capture Device source. Add **Background Removal** in
+   its effect filters, then select a lightweight model and modest blur. Use
+   OBS's built-in Color Correction filter to adjust the image to your lighting.
+3. Start the virtual camera and choose **OBS Virtual Camera** in the call app.
+   Start OBS's camera before opening the app's camera selector: `exclusive_caps`
+   exposes it as a capture device while OBS is producing video.
+4. EasyEffects starts with the graphical session and loads **Calls**: RNNoise,
+   gentle 2:1 compression, and a -1 dB limiter. Select your physical microphone
+   in EasyEffects and its processed microphone in the call app. Avoid applying
+   a second aggressive noise suppressor in the call app. Save a differently
+   named preset for personal tuning; **Calls** is managed by Home Manager.
+
+Virtual-camera video and processed microphone audio are selected separately.
+COSMIC already configures the portals for OBS's PipeWire screen capture. Camera
+exposure and white balance depend on the controls the Osmo exposes; inspect them
+with `v4l2-ctl --list-devices` and `v4l2-ctl -d /dev/video0 --list-ctrls-menus`
+before changing values.
+
+FilmCraft, DesignCraft, and VectorCraft are included alongside the existing
+WordCraft, GridCraft, DeckCraft, and PdfCraft apps. Their upstream AppImages and
+SHA-256 hashes are pinned in `nix/packages/storytold-appimages.nix`, wrapped for
+NixOS, and registered in the application launcher. Updates are explicit version
+and hash changes; no upstream source compilation is required.
 
 ## Installing on a new machine
 

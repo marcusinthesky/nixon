@@ -84,9 +84,9 @@ check:
 
 # ── Flake Management ──────────────────────────────────────────────────
 
-# Update the primary stable channel only. Use `just update-all` deliberately.
+# Refresh stable packages and the unstable packages used by Codex and Bun.
 update:
-    nix flake lock --update-input nixpkgs
+    nix flake update nixpkgs nixpkgs-unstable
 
 # Update a single input
 update-input input:
@@ -106,9 +106,9 @@ dev:
 
 # ── Maintenance ────────────────────────────────────────────────────────
 
-# Garbage collect old generations
+# Collect garbage using the current + one fallback / 14-day policy
 gc:
-    sudo nix-collect-garbage -d
+    sudo systemctl start nix-gc.service
 
 # Run store deduplication manually when disk usage warrants the extra work.
 optimise:

@@ -15,6 +15,7 @@ _:
     ./direnv.nix
     ./packages
     ./cosmic.nix
+    ./calls.nix
   ];
 
   # COSMIC creates these GTK CSS symlinks itself; do not let Stylix's

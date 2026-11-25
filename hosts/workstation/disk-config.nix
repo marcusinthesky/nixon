@@ -4,7 +4,7 @@
 #   2. LUKS (remainder)  LUKS2 container holding an ext4 root
 #
 # 1 GiB for the ESP rather than the customary 512 MiB: systemd-boot keeps a
-# kernel and initrd per generation on it, `configurationLimit` is 10, and the
+# kernel and initrd per generation on it, `configurationLimit` is 2, and the
 # NVIDIA initrds here are not small. 512 MiB fills up and then activation
 # starts failing at the least convenient moment.
 #

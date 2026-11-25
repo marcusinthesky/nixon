@@ -1,5 +1,5 @@
 # Nix daemon settings — flakes, store optimisation, garbage collection
-_:
+{ config, pkgs, ... }:
 
 {
   nix = {
@@ -30,8 +30,18 @@ _:
 
     gc = {
       automatic = true;
-      dates = "Sun 03:00";
+      dates = "daily";
       options = "--delete-older-than 14d";
     };
+  };
+
+  # Age-based Nix GC alone preserves a generation from before its cutoff.
+  # Explicitly cap system history first: current + one fallback, with the
+  # fallback expiring 14 days after the most recent profile switch.
+  systemd.services.nix-gc = {
+    path = [ config.nix.package ];
+    preStart = ''
+      ${pkgs.bash}/bin/bash ${../../tools/prune-system-generations.sh}
+    '';
   };
 }

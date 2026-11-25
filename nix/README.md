@@ -43,3 +43,9 @@ not promoted into the default workstation closure.
 This is especially relevant to experimental desktop applications such as
 Rhyolite: keep them outside the system closure until they have a pinned,
 maintained package or trusted binary cache.
+
+The explicitly requested Craft apps use pinned official release AppImages in
+`packages/storytold-appimages.nix`. Nix verifies each download's SHA-256 before
+extracting and wrapping it with `appimageTools`; no application source build is
+required. The three new creative apps use hashes from their official GitHub
+release metadata. Existing office-app versions and hashes are preserved.

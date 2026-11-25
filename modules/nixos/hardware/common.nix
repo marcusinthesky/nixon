@@ -14,7 +14,8 @@
     # size difference is irrelevant on any disk either host has.
     initrd.compressor = "zstd";
 
-    loader.systemd-boot.configurationLimit = 10;
+    # Current system plus a single rollback generation.
+    loader.systemd-boot.configurationLimit = 2;
 
     # /tmp lives on the root filesystem, so nothing reclaims it on its own.
     # Agent and build scratch (uv, prek, matplotlib, nix-shell) accumulates

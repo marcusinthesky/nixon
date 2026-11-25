@@ -6,7 +6,6 @@
     gimp
     inkscape
     audacity
-    obs-studio
     handbrake
     ffmpeg
   ];

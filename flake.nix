@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    # Codex releases frequently; keep the agent CLI current without moving
-    # the workstation's stable package set.
+    # Codex and Bun release frequently; keep them current without moving
+    # the workstation's stable package set. `just update` refreshes both inputs.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     home-manager = {
@@ -80,6 +80,7 @@
         ./modules/nixos/nix-settings.nix
         ./modules/nixos/hardware/common.nix
         ./modules/nixos/desktop.nix
+        ./modules/nixos/video.nix
         ./modules/nixos/networking.nix
         ./modules/nixos/security.nix
         ./modules/nixos/docker.nix
