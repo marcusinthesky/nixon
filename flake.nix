@@ -7,6 +7,17 @@
     # the workstation's stable package set. `just update` refreshes both inputs.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    # Community Linux package for the OpenAI Codex desktop app.
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,7 +67,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, vulnix, stylix, cosmic-manager, disko, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, codex-desktop-linux, antigravity-nix, home-manager, vulnix, stylix, cosmic-manager, disko, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -87,6 +98,8 @@
         ./modules/nixos/shell.nix
         ./modules/nixos/stylix.nix
 
+        codex-desktop-linux.nixosModules.default
+
         # ── Theming (Stylix) ────────────────────────────────────────
         stylix.nixosModules.stylix
 
@@ -102,6 +115,7 @@
             ];
             extraSpecialArgs = {
               inherit userName toolPackages pkgsUnstable;
+              antigravityPackages = antigravity-nix.packages.${system};
             };
             users.${userName} = import ./home/marcussky;
           };

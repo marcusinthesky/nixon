@@ -1,11 +1,10 @@
-# Editors and agent CLIs retained on every host.
+# Editors and coding agents retained on every host.
 #
-# All except Codex come from the locked stable nixpkgs, so they arrive from
-# cache.nixos.org with the rest of the system. Codex follows its own locked
-# nixpkgs-unstable input because it releases frequently. claude-code also
+# Codex CLI follows the locked nixpkgs-unstable input because it
+# releases frequently. Antigravity follows its own flake input. claude-code also
 # self-updates into ~/.local/bin, which shell.nix keeps ahead of this copy on
 # PATH.
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, pkgsUnstable, antigravityPackages, ... }:
 
 let
   herdr = import ../../../nix/packages/herdr.nix { inherit pkgs; };
@@ -21,5 +20,8 @@ in
     pkgsUnstable.codex
     pi-coding-agent
     herdr
+    antigravityPackages.google-antigravity
+    antigravityPackages.google-antigravity-ide
+    antigravityPackages.google-antigravity-cli
   ];
 }
